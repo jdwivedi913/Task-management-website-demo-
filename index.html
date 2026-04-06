@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Management System</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <h1 class="site-title">Task Management System</h1>
+                <p class="site-subtitle">Organize tasks, users, and progress</p>
+            </div>
+
+            <div class="topbar-right" id="account-panel">
+                <div id="accountInfo">No user is logged in.</div>
+                <button id="logoutBtn" type="button">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-layout">
+
+        <aside class="sidebar">
+            <h2 class="sidebar-title">Menu</h2>
+            <nav>
+                <ul class="sidebar-nav">
+                    <li><a href="#auth">Authentication</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#users">Users</a></li>
+                    <li><a href="#task-form-section">Create Task</a></li>
+                    <li><a href="#task-list">Task List</a></li>
+                    <li><a href="#kanban">Kanban</a></li>
+                    <li><a href="#calendar-view">Calendar</a></li>
+                    <li><a href="#reports">Reports</a></li>
+                    <li><a href="#notifications">Notifications</a></li>
+                    <li><a href="#activity-log">Activity Log</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+
+            <!-- AUTH -->
+            <section id="auth" class="panel">
+                <div class="section-heading">
+                    <h2>Authentication</h2>
+                    <p>Login and register users.</p>
+                </div>
+
+                <p id="authMessage" class="form-message" aria-live="polite"></p>
+
+                <div class="two-column">
+                    <section class="box">
+                        <h3>Login</h3>
+                        <form id="loginForm" class="form-stack">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" required />
+
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required />
+
+                            <label for="loginRole">Role</label>
+                            <select id="loginRole" required>
+                                <option value="">Select Role</option>
+                                <option value="admin">Admin</option>
+                                <option value="manager">Manager</option>
+                                <option value="developer">Developer</option>
+                                <option value="tester">Tester</option>
+                            </select>
+
+                            <button type="submit">Login</button>
+                        </form>
+                    </section>
+
+                    <section class="box">
+                        <h3>Register</h3>
+                        <form id="registerForm" class="form-stack">
+                            <label for="registerName">Name</label>
+                            <input type="text" id="registerName" required />
+
+                            <label for="registerEmail">Email</label>
+                            <input type="email" id="registerEmail" required />
+
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" required />
+
+                            <label for="registerRole">Role</label>
+                            <select id="registerRole" required>
+                                <option value="">Select Role</option>
+                                <option value="admin">Admin</option>
+                                <option value="manager">Manager</option>
+                                <option value="developer">Developer</option>
+                                <option value="tester">Tester</option>
+                            </select>
+
+                            <button type="submit">Register</button>
+                        </form>
+                    </section>
+                </div>
+            </section>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="panel">
+                <div class="section-heading">
+                    <h2>Dashboard</h2>
+                    <p>Overview of all visible tasks.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <h3>Total Tasks</h3>
+                        <p id="totalTasks">0</p>
+                    </article>
+                    <article class="stat-card">
+                        <h3>To Do</h3>
+                        <p id="todoCount">0</p>
+                    </article>
+                    <article class="stat-card">
+                        <h3>In Progress</h3>
+                        <p id="inProgressCount">0</p>
+                    </article>
+                    <article class="stat-card">
+                        <h3>Completed</h3>
+                        <p id="completedCount">0</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- USERS -->
+            <section id="users" class="panel">
+                <div class="section-heading">
+                    <h2>User Management</h2>
+                    <p>Create and view system users.</p>
+                </div>
+
+                <p id="userMessage" class="form-message" aria-live="polite"></p>
+
+                <div class="two-column">
+                    <section class="box">
+                        <h3>Create User</h3>
+                        <form id="userForm" class="form-stack">
+                            <label for="userName">Name</label>
+                            <input type="text" id="userName" required />
+
+                            <label for="userEmail">Email</label>
+                            <input type="email" id="userEmail" required />
+
+                            <label for="userRole">Role</label>
+                            <select id="userRole" required>
+                                <option value="">Select Role</option>
+                                <option value="admin">Admin</option>
+                                <option value="manager">Manager</option>
+                                <option value="developer">Developer</option>
+                                <option value="tester">Tester</option>
+                            </select>
+
+                            <button type="submit">Save User</button>
+                        </form>
+                    </section>
+
+                    <section class="box">
+                        <h3>User List</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="userTableBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- TASK FORM -->
+            <section id="task-form-section" class="panel">
+                <div class="section-heading">
+                    <h2>Create / Update Task</h2>
+                    <p>Add a new task with assignment, priority, deadline, and dependency.</p>
+                </div>
+
+                <p id="taskFormMessage" class="form-message" aria-live="polite"></p>
+
+                <form id="taskForm" class="form-stack">
+                    <input type="hidden" id="editTaskId" />
+
+                    <label for="taskTitle">Title</label>
+                    <input type="text" id="taskTitle" required />
+
+                    <label for="taskDescription">Description</label>
+                    <textarea id="taskDescription" rows="4"></textarea>
+
+                    <label for="assignedUser">Assign To</label>
+                    <select id="assignedUser" required>
+                        <option value="">Select User</option>
+                    </select>
+
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority" required>
+                        <option value="">Select Priority</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+
+                    <label for="taskStatus">Status</label>
+                    <select id="taskStatus" required>
+                        <option value="todo">To Do</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+
+                    <label for="taskDeadline">Deadline</label>
+                    <input type="date" id="taskDeadline" required />
+
+                    <label for="taskDependency">Task Dependency</label>
+                    <select id="taskDependency">
+                        <option value="">No Dependency</option>
+                    </select>
+
+                    <div class="form-actions">
+                        <button type="submit" id="saveTaskBtn">Save Task</button>
+                        <button type="button" id="cancelEditBtn">Cancel Edit</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- TASK LIST -->
+            <section id="task-list" class="panel">
+                <div class="section-heading">
+                    <h2>Task List</h2>
+                    <p>View, filter, and manage tasks.</p>
+                </div>
+
+                <div class="task-toolbar">
+                    <div class="filter-group">
+                        <label for="filterStatus">Filter by Status</label>
+                        <select id="filterStatus">
+                            <option value="">All Statuses</option>
+                            <option value="todo">To Do</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterPriority">Filter by Priority</label>
+                        <select id="filterPriority">
+                            <option value="">All Priorities</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="searchTask">Search Task</label>
+                        <input type="text" id="searchTask" placeholder="Search by title..." />
+                    </div>
+
+                    <div class="task-history-buttons">
+                        <button type="button" id="undoBtn">Undo</button>
+                        <button type="button" id="redoBtn">Redo</button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Description</th>
+                                <th>Assigned To</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                                <th>Deadline</th>
+                                <th>Dependency</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="taskTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- KANBAN -->
+            <section id="kanban" class="panel">
+                <div class="section-heading">
+                    <h2>Kanban Board</h2>
+                    <p>Track tasks visually by status.</p>
+                </div>
+
+                <div class="kanban-layout">
+                    <div class="kanban-column">
+                        <h3>To Do</h3>
+                        <div id="todoColumn"></div>
+                    </div>
+                    <div class="kanban-column">
+                        <h3>In Progress</h3>
+                        <div id="inProgressColumn"></div>
+                    </div>
+                    <div class="kanban-column">
+                        <h3>Completed</h3>
+                        <div id="completedColumn"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CALENDAR -->
+            <section id="calendar-view" class="panel">
+                <div class="section-heading">
+                    <h2>Calendar</h2>
+                    <p>Task deadline calendar view.</p>
+                </div>
+                <div id="calendarContainer"></div>
+            </section>
+
+            <!-- REPORTS -->
+            <section id="reports" class="panel">
+                <div class="section-heading">
+                    <h2>Reports</h2>
+                    <p>Task progress chart and analytics.</p>
+                </div>
+                <canvas id="taskProgressChart"></canvas>
+            </section>
+
+            <!-- NOTIFICATIONS -->
+            <section id="notifications" class="panel">
+                <div class="section-heading">
+                    <h2>Notifications</h2>
+                    <p>System updates and task status alerts.</p>
+                </div>
+                <ul id="notificationList"></ul>
+            </section>
+
+            <!-- ACTIVITY LOG -->
+            <section id="activity-log" class="panel">
+                <div class="section-heading">
+                    <h2>Activity Log</h2>
+                    <p>Recent actions performed in the system.</p>
+                </div>
+                <ul id="activityLogList"></ul>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>Task Management System | DGL 104 Project</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
